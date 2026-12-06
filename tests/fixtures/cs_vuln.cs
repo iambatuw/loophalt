@@ -193,3 +193,9 @@ public IActionResult OpenRedirect(HttpRequest Request)
 {
     return Redirect(Request.Query["next"]); // REDIR001
 }
+
+public string ParseUnverifiedJwt(string token)
+{
+    var jwt = new JwtSecurityToken(token); // JWT001
+    return jwt.Subject;
+}

@@ -176,3 +176,9 @@ public IActionResult SafeRedirect(string next)
     }
     return Redirect("/home"); // REDIR001-safe
 }
+
+public ClaimsPrincipal ValidateJwt(string token, TokenValidationParameters validationParameters)
+{
+    var handler = new JwtSecurityTokenHandler();
+    return handler.ValidateToken(token, validationParameters, out _);
+}
